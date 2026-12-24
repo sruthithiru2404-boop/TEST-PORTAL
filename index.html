@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="bubbles" aria-hidden="true"><span style="--l:3%;--s:30px;--d:18s;--dl:-20s"></span><span style="--l:6%;--s:22px;--d:20s;--dl:-3s"></span><span style="--l:13%;--s:58px;--d:12s;--dl:-16s"></span><span style="--l:18%;--s:22px;--d:13s;--dl:-13s"></span><span style="--l:25%;--s:22px;--d:15s;--dl:-2s"></span><span style="--l:32%;--s:46px;--d:12s;--dl:-18s"></span><span style="--l:33%;--s:30px;--d:22s;--dl:-20s"></span><span style="--l:42%;--s:22px;--d:21s;--dl:-18s"></span><span style="--l:47%;--s:22px;--d:15s;--dl:-1s"></span><span style="--l:53%;--s:90px;--d:14s;--dl:-9s"></span><span style="--l:58%;--s:30px;--d:20s;--dl:-3s"></span><span style="--l:64%;--s:38px;--d:20s;--dl:-21s"></span><span style="--l:66%;--s:22px;--d:21s;--dl:-18s"></span><span style="--l:72%;--s:38px;--d:13s;--dl:-17s"></span><span style="--l:76%;--s:58px;--d:12s;--dl:-19s"></span><span style="--l:83%;--s:46px;--d:22s;--dl:-17s"></span><span style="--l:90%;--s:90px;--d:17s;--dl:-14s"></span><span style="--l:96%;--s:46px;--d:17s;--dl:-9s"></span></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div id="toast" class="toast" role="status"></div>
+
+<!-- LOGIN -->
+<div id="loginScreen" class="screen login active">
+  <div class="bubbles lb" aria-hidden="true"><span style="--l:1%;--s:46px;--d:22s;--dl:-13s"></span><span style="--l:6%;--s:46px;--d:14s;--dl:-15s"></span><span style="--l:13%;--s:28px;--d:19s;--dl:-16s"></span><span style="--l:15%;--s:96px;--d:11s;--dl:0s"></span><span style="--l:21%;--s:58px;--d:17s;--dl:-2s"></span><span style="--l:25%;--s:96px;--d:14s;--dl:-7s"></span><span style="--l:29%;--s:46px;--d:22s;--dl:-13s"></span><span style="--l:38%;--s:46px;--d:11s;--dl:-10s"></span><span style="--l:43%;--s:46px;--d:22s;--dl:-3s"></span><span style="--l:46%;--s:20px;--d:13s;--dl:-2s"></span><span style="--l:49%;--s:96px;--d:11s;--dl:-14s"></span><span style="--l:54%;--s:58px;--d:22s;--dl:-10s"></span><span style="--l:61%;--s:46px;--d:13s;--dl:-5s"></span><span style="--l:63%;--s:46px;--d:14s;--dl:-2s"></span><span style="--l:69%;--s:28px;--d:21s;--dl:-21s"></span><span style="--l:77%;--s:74px;--d:12s;--dl:-3s"></span><span style="--l:82%;--s:46px;--d:19s;--dl:-12s"></span><span style="--l:84%;--s:36px;--d:13s;--dl:-17s"></span><span style="--l:91%;--s:36px;--d:16s;--dl:-14s"></span><span style="--l:97%;--s:46px;--d:16s;--dl:-15s"></span></div>
+  <div class="login-card">
+    <div class="art" aria-hidden="true"><i class="ring"></i><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+    <form id="loginForm" class="login-form" novalidate>
+      <div class="role-tabs" role="tablist"><button type="button" id="tabStudent" class="on" role="tab" aria-selected="true">Student</button><button type="button" id="tabStaff" role="tab" aria-selected="false">Staff</button></div>
+      <h2 id="loginTitle">Student Login</h2>
+      <p id="loginSub" class="muted">Welcome back! Sign in to start your quiz.</p>
+      <div class="field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+        <input id="stName" type="text" aria-label="Full name" autocomplete="off" placeholder="FULL NAME" maxlength="40" autocapitalize="characters" spellcheck="false">
+      </div>
+      <div class="field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.6 1.8-2.2 3-2.2s2.4.6 3 2.2M15 10h3M15 14h3"/></svg>
+        <input id="stId" type="password" aria-label="Student ID" autocomplete="new-password" placeholder="STUDENT ID" maxlength="20" autocapitalize="characters" spellcheck="false">
+        <button type="button" id="idEye" class="eye" aria-label="Show ID" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button>
+      </div>
+      <p id="loginErr" class="err" role="alert"></p>
+      <button class="btn primary block" type="submit">LOGIN</button>
+      <p class="small">Forgot your ID? Ask your trainer.</p>
+      <p id="loginFoot" class="small foot">Only registered students can log in &rarr;</p>
+    </form>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashScreen" class="screen">
+  <header class="top">
+    <div class="brand" id="brandDash"><span class="logo">T</span>Test Hub</div>
+    <div class="user"><span class="avatar" id="avatar"></span><span id="userName"></span><button id="logoutBtn" class="btn ghost small">Logout</button></div>
+  </header>
+  <main class="wrap">
+    <h2 id="welcome" class="page-title"></h2>
+    <p id="dashHint" class="muted">Choose a subject to start your test.</p>
+    <div id="summary" class="summary"></div>
+    <div id="groupBar" class="group-bar" hidden><button id="groupBack" type="button" class="btn ghost small">&larr; All subjects</button><h3 id="groupTitle"></h3></div>
+    <div id="subjects" class="subjects"></div>
+    <h3 class="sec-title">Recent attempts</h3>
+    <div class="win"><div class="table-wrap"><table id="history"><thead><tr><th>Date</th><th>Subject</th><th>Score</th><th>Result</th></tr></thead><tbody></tbody></table></div></div>
+  </main>
+</div>
+
+<!-- STAFF PANEL -->
+<div id="staffScreen" class="screen">
+  <header class="top">
+    <div class="brand"><span class="logo">F</span>Staff Panel</div>
+    <div class="user"><span class="avatar" id="staffAvatar"></span><span id="staffName"></span><button id="staffLogout" class="btn ghost small">Logout</button></div>
+  </header>
+  <main class="wrap">
+    <h2 id="staffWelcome" class="page-title"></h2>
+    <p class="muted">See which student finished which test, and the score.</p>
+    <div id="staffSummary" class="summary"></div>
+    <h3 class="sec-title">Students</h3>
+    <div class="win"><div class="table-wrap"><table id="stuTable"><thead><tr><th>ID</th><th>Student</th><th>Tests</th><th>Average</th><th>Best</th><th>Subjects (best score)</th><th>Last test</th></tr></thead><tbody></tbody></table></div></div>
+    <h3 class="sec-title">All test results</h3>
+    <div class="filters">
+      <select id="fStudent" class="sel" aria-label="Filter by student"></select>
+      <select id="fSub" class="sel" aria-label="Filter by subject"></select>
+      <button id="csvBtn" class="btn primary small">Download CSV</button>
+    </div>
+    <div class="win"><div class="table-wrap"><table id="attTable"><thead><tr><th>Date and time</th><th>Student</th><th>ID</th><th>Subject</th><th>Score</th><th>Result</th></tr></thead><tbody></tbody></table></div></div>
+  </main>
+</div>
+
+<!-- SETUP MODAL -->
+<div id="modal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="m-badge" id="mBadge"></div>
+    <h3 id="mTitle"></h3>
+    <p class="muted">No time limit. 1 mark each. No negative marking.</p>
+    <p id="mLabel" class="field-label">Number of questions</p>
+    <div id="counts" class="counts"></div>
+    <p id="mNote" class="note"></p>
+    <div class="row">
+      <button id="mCancel" class="btn ghost">Cancel</button>
+      <button id="mStart" class="btn primary">Start test</button>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quizScreen" class="screen">
+  <header class="top tabs">
+    <div class="tab"><span id="qSubject"></span></div>
+    <button id="exitBtn" class="btn ghost small">Exit test</button>
+  </header>
+  <div class="bars"><div class="progress"><i id="progBar"></i></div></div>
+  <main class="editor">
+    <div class="code">
+      <p id="qCount" class="q-comment"></p>
+      <h2 id="qText" class="q-text"></h2>
+      <div id="opts" class="opts"></div>
+      <p id="feedback" class="feedback" role="status"></p>
+      <div class="q-foot"><button id="nextBtn" class="btn primary" hidden>Next</button></div>
+    </div>
+  </main>
+  <footer class="status">
+    <span class="sb-file" id="sbFile"></span>
+    <span id="sbQ"></span>
+    <span class="g">✓ <b id="sbC">0</b></span>
+    <span class="r">✗ <b id="sbW">0</b></span>
+    <span class="hot" id="sbS">🔥 <b>0</b></span>
+  </footer>
+</div>
+
+<!-- RESULT -->
+<div id="resultScreen" class="screen">
+  <header class="top"><div class="brand" id="brandRes"><span class="logo">T</span>Test Hub</div></header>
+  <main class="wrap">
+    <div class="win res">
+      <div class="res-grid">
+        <div class="res-left">
+          <h2 id="resGrade"></h2>
+          <div class="ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--sub)"/><stop offset="1" style="stop-color:var(--sub2)"/></linearGradient></defs><circle class="rb" cx="60" cy="60" r="52"/><circle id="ringFill" class="rf" cx="60" cy="60" r="52"/></svg>
+            <div class="ring-text"><b id="resPct">0%</b><span id="resFrac"></span></div>
+          </div>
+        </div>
+        <div id="term" class="term" aria-live="polite"></div>
+      </div>
+      <div class="row center">
+        <button id="retryBtn" class="btn primary">Retake test</button>
+        <button id="dashBtn" class="btn ghost">Back to subjects</button>
+      </div>
+    </div>
+    <h3 class="sec-title">Answer review</h3>
+    <div id="review" class="review"></div>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
