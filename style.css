@@ -255,3 +255,16 @@ body{background:linear-gradient(135deg,#d6ebff 0%,#9fd0ff 45%,#6fb5f8 100%) fixe
 .file.locked:hover .glyph{transform:none}
 .file .btn:disabled{cursor:not-allowed;background:#b7c3d6;color:#fff;box-shadow:none;transform:none}
 .file .btn:disabled:hover{transform:none}
+
+/* mobile login fix: keep the card inside the screen */
+.login.active{grid-template-columns:minmax(0,1fr);justify-items:center;overflow-x:hidden;overflow-y:auto}
+.login-card,.login-form,.login-form>*{min-width:0}
+@media (max-width:860px){
+  .login-card{grid-template-columns:minmax(0,1fr);max-width:440px}
+}
+@media (max-width:480px){
+  .login.active{padding:14px}
+  .art{height:110px}
+  .login-form{padding:26px 18px}
+  .login-form h2{font-size:1.5rem}
+}
