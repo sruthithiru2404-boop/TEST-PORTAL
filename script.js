@@ -10,6 +10,7 @@ const QUIZ = {
     ink: '#ffffff',
     tag: 'HTML',
     q: [
+      ["Which tag is used to create an ordered list?", "<ol>", "<ul>", "<li>", "<list>"],
       [
         'What does HTML stand for?',
         'Hyper Text Markup Language',
@@ -7522,6 +7523,37 @@ delete QUIZ.cpp; // old c++ test not needed now
     });
     return r;
   }
+  // used by the Q & A page: who is logged in and which subjects they have
+  window.qaUser = function () {
+    var staff = isStaff(db.current);
+    var keys = staff ? CPP_KEYS : subjectsFor(db.current);
+    return {
+      staff: staff,
+      // subjects whose test this student has finished
+      done: keys
+        .filter(function (k) {
+          return !staff && stats(k).n > 0;
+        })
+        .map(function (k) {
+          return QUIZ[k].name;
+        }),
+      names: keys.map(function (k) {
+        return QUIZ[k].name;
+      }),
+      cpp: keys
+        .filter(function (k) {
+          return CPP_KEYS.indexOf(k) >= 0;
+        })
+        .map(function (k) {
+          return [
+            QUIZ[k].name,
+            QUIZ[k].q.map(function (r) {
+              return [r[0], r[1]];
+            }),
+          ];
+        }),
+    };
+  };
   function subjectsFor(id) {
     return (has(COURSES, id) ? COURSES[id] : Object.keys(QUIZ)).filter(function (k) {
       return QUIZ[k];
@@ -7658,6 +7690,18 @@ delete QUIZ.cpp; // old c++ test not needed now
       localStorage.setItem(KEY, JSON.stringify(db));
     } catch (e) {}
   }
+  // clear old results: a student's results saved before this time are removed
+  var RESET = { EDF1714: 1798097975598 }; // PRAVEEN R
+  function isOld(id, date) {
+    return has(RESET, id) && date < RESET[id];
+  }
+  if (db.students.EDF1714) {
+    db.students.EDF1714.history = db.students.EDF1714.history.filter(function (h) {
+      return !isOld('EDF1714', h.date);
+    });
+    db.students.EDF1714.seen = {};
+    save();
+  }
   function me() {
     return db.students[db.current];
   }
@@ -7674,7 +7718,7 @@ delete QUIZ.cpp; // old c++ test not needed now
         rows.forEach(function (r) {
           var id = String(r.id);
           online[id + '|' + r.date] = 1;
-          if (!has(STUDENTS, id)) return;
+          if (!has(STUDENTS, id) || isOld(id, r.date)) return;
           var st = db.students[id] || (db.students[id] = { history: [], seen: {} });
           st.name = STUDENTS[id];
           if (
@@ -8294,8 +8338,7 @@ delete QUIZ.cpp; // old c++ test not needed now
     var right = idx >= 0 && it.opts[idx].ok;
     document.querySelectorAll('.opt').forEach(function (b, n) {
       b.disabled = true;
-      if (it.opts[n].ok) b.classList.add('right');
-      else if (n === idx) b.classList.add('wrong');
+      if (n === idx) b.classList.add(right ? 'right' : 'wrong');
       else b.classList.add('dim');
     });
     var f = $('feedback');
@@ -8309,8 +8352,7 @@ delete QUIZ.cpp; // old c++ test not needed now
     } else {
       T.wrong++;
       T.streak = 0;
-      f.textContent =
-        (idx < 0 ? 'Time is up. ' : 'Incorrect. ') + 'The correct answer is highlighted.';
+      f.textContent = 'Wrong';
       f.className = 'feedback no';
     }
     status();
@@ -8581,10 +8623,7 @@ delete QUIZ.cpp; // old c++ test not needed now
     var rv = $('review');
     rv.innerHTML = '';
     T.items.forEach(function (it, i) {
-      var ok = it.pick >= 0 && it.opts[it.pick].ok,
-        right = it.opts.filter(function (o) {
-          return o.ok;
-        })[0].t;
+      var ok = it.pick >= 0 && it.opts[it.pick].ok;
       var d = document.createElement('div');
       d.className = 'rv';
       d.style.animationDelay = Math.min(i, 12) * 0.04 + 's';
@@ -8595,13 +8634,10 @@ delete QUIZ.cpp; // old c++ test not needed now
         esc(it.q) +
         '</p>' +
         (ok
-          ? ''
+          ? '<p class="c">' + esc(it.opts[it.pick].t) + '</p>'
           : '<p class="a">' +
-            (it.pick < 0 ? 'not answered (time up)' : esc(it.opts[it.pick].t)) +
-            '</p>') +
-        '<p class="c">' +
-        esc(right) +
-        '</p>';
+            (it.pick < 0 ? 'not answered' : esc(it.opts[it.pick].t) + ' - Wrong') +
+            '</p>');
       rv.appendChild(d);
     });
     go('resultScreen');
