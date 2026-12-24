@@ -127,7 +127,7 @@
         <div class="brand" id="brandDash"><span class="logo">T</span>Test Hub</div>
         <div class="user">
           <span class="avatar" id="avatar"></span><span id="userName"></span
-          ><button id="logoutBtn" class="btn ghost small">Logout</button>
+          ><button class="btn primary small qa-open">Q &amp; A</button><button id="logoutBtn" class="btn ghost small">Logout</button>
         </div>
       </header>
       <main class="wrap">
@@ -164,7 +164,7 @@
         <div class="brand"><span class="logo">F</span>Staff Panel</div>
         <div class="user">
           <span class="avatar" id="staffAvatar"></span><span id="staffName"></span
-          ><button id="staffLogout" class="btn ghost small">Logout</button>
+          ><button class="btn primary small qa-open">Q &amp; A</button><button id="staffLogout" class="btn ghost small">Logout</button>
         </div>
       </header>
       <main class="wrap">
@@ -213,6 +213,21 @@
             </table>
           </div>
         </div>
+      </main>
+    </div>
+
+    <!-- QUESTION AND ANSWER -->
+    <div id="qaScreen" class="screen">
+      <header class="top">
+        <div class="brand"><span class="logo">Q</span>Question &amp; Answer</div>
+        <button id="qaBack" class="btn ghost small">&larr; Back</button>
+      </header>
+      <main class="wrap">
+        <div class="filters">
+          <select id="qaTopic" class="sel" aria-label="Topic"></select>
+          <input id="qaSearch" class="sel" type="search" placeholder="Search question" aria-label="Search question" />
+        </div>
+        <div id="qaList"></div>
       </main>
     </div>
 
@@ -296,5 +311,6 @@
     </div>
 
     <script src="script.js"></script>
+    <script src="qa.js"></script>
   </body>
 </html>
